@@ -1,0 +1,15 @@
+# Local build output and test artifacts
+/output/
+/test-results/
+__pycache__/
+*.pyc
+
+# Never commit signing keys or credentials
+/.signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+password
+*password*

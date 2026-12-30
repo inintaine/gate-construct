@@ -1,0 +1,151 @@
+/* Phone layout for the original Gate Construct editor. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body.android-app{font-size:12px}
+body.android-app #app{height:100%;height:100dvh}
+body.android-app #toolbar,
+#androidTools{
+  flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:thin;padding:5px 7px;white-space:nowrap;touch-action:pan-x;background:#101820;border-bottom:1px solid #293847;
+}
+body.android-app #toolbar::-webkit-scrollbar,#androidTools::-webkit-scrollbar{height:3px}
+body.android-app #toolbar::-webkit-scrollbar-thumb,#androidTools::-webkit-scrollbar-thumb{background:#506675}
+body.android-app #toolbar>*,
+#androidTools>*{flex:0 0 auto}
+body.android-app #toolbar h1{font-size:12px;letter-spacing:0;margin-right:2px}
+body.android-app #toolbar button,#androidTools button{min-height:32px;padding:4px 8px;white-space:nowrap;border-radius:4px}
+#androidTools{padding:3px 7px;background:#0d141c}
+#androidTools button{border-color:#3a4d5e;color:#b8c5d3}
+#androidTools button[aria-pressed="true"]{border-color:#ffc857;color:#ffc857;background:#2c281d}
+#androidTools .android-danger{color:#ff8585;border-color:#785050}
+#androidTools .android-primary{color:#ffc857;border-color:#b89545}
+body.android-app #main{--mobile-palette-width:146px;--properties-panel-width:0px}
+body.android-app #palette{width:var(--mobile-palette-width);flex:0 0 var(--mobile-palette-width);padding:4px;touch-action:pan-y;overscroll-behavior:contain}
+body.android-app .item{min-height:34px;padding:6px;touch-action:pan-y;cursor:pointer}
+body.android-app .palette-cat{min-height:32px;touch-action:pan-y}
+body.android-app .palette-scroll-thumb{width:10px}
+body.android-app.android-palette-hidden #palette{display:none}
+body.android-app #levelBar:not(.level-list-collapsed){
+  position:absolute;top:0;bottom:0;left:var(--mobile-palette-width);width:min(235px,64vw);flex:0 0 auto;
+  z-index:20;overflow:auto;box-shadow:8px 0 24px #0008;
+}
+body.android-app #levelBar.level-list-collapsed{
+  top:4px;left:calc(var(--mobile-palette-width) + 5px);height:34px;min-height:34px;max-height:34px;padding:2px 4px;
+}
+body.android-app.android-palette-hidden #levelBar{left:4px}
+body.android-app #levelBar.level-list-collapsed .level-menu-head button{height:28px;min-width:52px;font-size:11px}
+body.android-app #levelBar .level-menu-body{overflow:auto}
+body.android-app:not(.props-collapsed) #propsPanel{
+  position:absolute;right:0;top:0;bottom:0;z-index:25;width:min(240px,65vw);flex:0 0 auto;box-shadow:-8px 0 24px #0008;
+}
+body.android-app.props-collapsed #propsPanel{right:4px}
+body.android-app #btnToggleProps{min-height:36px;min-width:32px}
+body.android-app #stage{overflow:hidden}
+body.android-app #levelTaskSidebar{top:4px;right:4px;width:min(205px,55%);max-height:65%}
+body.android-app #levelTaskSidebar .level-task{padding:6px;font-size:10px}
+body.android-app #levelHintSidebar{bottom:4px;right:4px;width:min(250px,75%);max-height:75%;padding:6px}
+body.android-app #levelHintSidebar.hint-collapsed{width:auto;min-width:100px;padding:3px}
+body.android-app #levelHintSidebar .hint-toggle{padding:5px 8px;min-height:27px;font-size:11px}
+body.android-app.android-task-hidden #levelTaskSidebar,
+body.android-app.android-task-hidden #levelHintSidebar{display:none!important}
+body.android-app #selectionPopup{width:min(210px,80%);padding:7px;bottom:4px;right:4px}
+body.android-app #status{min-height:22px;gap:9px;white-space:nowrap;flex-wrap:nowrap;overflow-x:auto;font-size:10px;touch-action:pan-x}
+body.android-app #status>span{flex:0 0 auto}
+body.android-app .screen.show{align-items:flex-start;padding:12px}
+body.android-app .screen-card{padding:16px;border-radius:12px;max-width:980px}
+body.android-app .screen h1{font-size:26px;margin-bottom:5px}
+body.android-app .screen .intro{margin-bottom:10px}
+body.android-app .home-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+body.android-app .home-option{min-height:76px;padding:10px;border-radius:8px}
+body.android-app .home-option strong{font-size:15px;margin-bottom:3px}
+body.android-app .home-option span{font-size:12px;line-height:1.35}
+body.android-app .home-option+button{margin:0}
+body.android-app .guide-content{max-height:none;overflow:visible}
+body.android-app .level-grid{grid-template-columns:repeat(auto-fit,minmax(164px,1fr));max-height:none;overflow:visible}
+body.android-app .level-card{min-height:92px;padding:10px}
+body.android-app .modal{max-width:96vw;max-height:94dvh;padding:9px}
+body.android-app .modal button{min-height:30px}
+body.android-app .modal input,body.android-app .modal select{min-height:31px}
+body.android-app .modal .row{flex-wrap:wrap}
+body.android-app .modal .row label{min-width:90px;flex:0 0 115px}
+body.android-app .modal .row .val{min-width:135px}
+body.android-app textarea{-webkit-user-select:text;user-select:text}
+body.android-app .chip-canvas-wrap{min-width:min(400px,100%)}
+body.android-app .chip-side{flex:1 1 200px}
+body.android-app .rom-side{flex:0 0 170px}
+body.android-app .android-help{font-size:13px;line-height:1.55}
+body.android-app .android-help p{margin:0 0 8px}
+@media(min-height:600px) {
+  body.android-app #main{--mobile-palette-width:190px}
+  body.android-app .screen.show{align-items:center}
+  body.android-app .home-option{min-height:120px;padding:16px}
+}
+@media(max-width:500px){
+  body.android-app #main{--mobile-palette-width:115px}
+  body.android-app .home-options{grid-template-columns:1fr}
+  body.android-app .home-option{min-height:62px}
+  body.android-app .rom-editor{flex-direction:column}
+  body.android-app .rom-side{flex:1 1 auto;width:100%}
+}
+
+/* Compact phone toolbars: every visible action fits, longer lists open on tap. */
+body.android-app #toolbar,
+body.android-app #androidTools{
+  flex-wrap:wrap;overflow:visible;white-space:normal;gap:4px;padding:4px 6px;
+  touch-action:manipulation;scrollbar-width:none;align-content:center;
+}
+body.android-app #toolbar h1{font-size:11px;letter-spacing:0;white-space:nowrap;margin-right:3px}
+body.android-app #toolbar button,body.android-app #androidTools button{
+  min-height:32px;padding:4px 7px;font-size:12px;line-height:1.15;white-space:nowrap;
+}
+body.android-app #androidTools button[aria-label="Увеличить"],
+body.android-app #androidTools button[aria-label="Уменьшить"],
+body.android-app #androidTools button[aria-label="Zoom in"],
+body.android-app #androidTools button[aria-label="Zoom out"],
+body.android-app #androidUndo,body.android-app #androidRedo{min-width:31px;padding-inline:5px;font-weight:600}
+body.android-app #toolbar .android-menu-trigger,body.android-app #androidTools .android-menu-trigger{
+  border-color:#47675f;color:#bce6d8;
+}
+body.android-app #toolbar .android-menu-trigger[aria-expanded="true"],
+body.android-app #androidTools .android-menu-trigger[aria-expanded="true"],
+body.android-app #androidTools .android-menu-trigger.android-active-tool{border-color:#ffc857;color:#ffc857;background:#2c281d}
+#androidMenuOverlay[hidden],.android-menu-panel[hidden],body.android-app #btnCenter[hidden]{display:none!important}
+#androidMenuOverlay{position:fixed;inset:0;z-index:90;background:#0005;touch-action:manipulation}
+.android-menu-panel{
+  position:absolute;width:min(330px,calc(100vw - 12px));max-height:calc(100dvh - 60px);overflow:auto;
+  border-radius:12px;border:1px solid #456274;background:#182630;color:#cfd8e3;
+  box-shadow:0 12px 34px #000b;padding:9px;overscroll-behavior:contain;
+}
+.android-menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#bce6d8;font-size:12px}
+.android-menu-head button{width:32px;height:30px;font-size:18px;border-radius:6px;padding:0;line-height:1}
+.android-menu-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}
+.android-menu-items>button{
+  min-height:39px;min-width:0;padding:7px 8px;white-space:normal;overflow-wrap:anywhere;
+  border-radius:7px;line-height:1.25;font-size:12px;text-align:left;background:#202e39;
+}
+.android-menu-items>label{
+  grid-column:1/-1;min-height:39px;justify-content:space-between;padding:6px 8px;border:1px solid #33465c;
+  border-radius:7px;background:#101820;font-size:12px;
+}
+.android-menu-items>label input{min-height:30px}
+.android-menu-items button[aria-pressed="true"]{border-color:#ffc857;color:#ffc857;}
+.android-menu-items button:disabled{opacity:.45}
+body.android-app #articleCanvas{touch-action:none;cursor:grab}
+body.android-app #articleCanvas:active{cursor:grabbing}
+body.android-app .article-zoom{flex-wrap:wrap;gap:5px}
+body.android-app .article-zoom button{min-height:34px}
+body.android-app .article-zoom span{flex:1 1 160px;line-height:1.4;margin-left:4px}
+@media(max-width:720px){
+  body.android-app #toolbar h1{display:none}
+  body.android-app #toolbar button,body.android-app #androidTools button{font-size:11px;padding-inline:6px}
+}
+@media(max-width:560px){
+  body.android-app #toolbar,body.android-app #androidTools{gap:3px;padding:3px 4px}
+  body.android-app #toolbar button,body.android-app #androidTools button{min-height:30px;font-size:10px;padding-inline:5px}
+}
+
+/* Box selection stays on until toggled off; keep its result unobtrusive. */
+body.android-app.android-select-mode #stage canvas{cursor:crosshair}
+body.android-app.android-select-mode #selectionPopup{width:auto;max-width:70%;padding:5px 8px;pointer-events:none}
+body.android-app.android-select-mode #selectionPopup .selection-title{margin:0}
+body.android-app.android-select-mode #selectionPopup .selection-help{display:none}
+body.android-app.android-select-mode #selectionPopup button{pointer-events:auto;margin:3px 0 0;padding:4px 7px;min-height:28px;font-size:11px}

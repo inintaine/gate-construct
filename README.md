@@ -2,9 +2,19 @@
 
 **English** · [Русский](README.ru.md)
 
-Gate Construct is a browser-based game and digital circuit simulator. Build circuits from NAND gates to custom chips, complete levels, and learn digital logic through interactive examples. The local simulation engine supports pausing, single-step simulation, and an uncapped tick rate.
+Gate Construct is a digital circuit simulator and game available for **web/desktop and Android**. Build circuits from NAND gates to custom chips, complete levels, and learn digital logic through interactive examples. The local simulation engine supports pausing, single-step simulation, and an uncapped tick rate.
 
-## Run locally
+## Android app (APK)
+
+**[Download Gate Construct 1.3 for Android](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.3.apk)** — Android 8.0 or newer, approximately 177 KiB. [APK file on GitHub](android/downloads/GateConstruct-1.3.apk) · [SHA-256 checksum](android/downloads/SHA256SUMS).
+
+The standalone, signed APK includes the game's sandbox, all 17 levels, custom chips and editors, logic reference with interactive circuits, simulation controls and JSON import/export. It runs fully offline in Android System WebView, with no Node.js server or internet permission required. Circuits and level progress are stored on the device.
+
+Mobile controls include compact responsive menus, panning with one finger, pinch-to-zoom, tap-to-connect wiring, rectangular group selection, moving/copying/deleting groups, and interactive panning and zooming in reference articles. The launcher icon is styled after the in-game NAND block.
+
+Open the downloaded APK on your device to install it. Android may ask you to allow installation from the downloading app. Install updates over the existing version when the signing key matches. See [Android source, build and test instructions](android/README.md).
+
+## Run locally (web/desktop)
 
 1. Install Node.js.
 2. On Windows, open **Gate Construct.bat** to start the server and launch the game.
@@ -40,5 +50,6 @@ Clock half-periods are measured in simulation ticks. Raising the tick rate can m
 - `server.mjs` serves the game and exchanges circuit state with the simulation worker.
 - `simulation-worker.mjs` schedules ticks and publishes display snapshots.
 - `simulation-core.mjs` evaluates circuits and preserves state for feedback loops and custom chips.
+- `android/` contains the Android source, bundled web assets, touch controls, build/test scripts and signed APK.
 
 See the [Russian documentation](README.ru.md) for a detailed guide to the editor, circuit JSON, and simulation internals.
