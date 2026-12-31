@@ -8021,7 +8021,7 @@ function updateSpeakerAudio() {
       }
       continue;
     }
-    const frequency = Math.min(15000, 40 + pitchCode * (20000 - 40) / 255);
+    const frequency = 40 + pitchCode * (15000 - 40) / 255;
     let voice = speakerVoices.get(id);
     if (!voice) {
       const osc = speakerAudioContext.createOscillator();

@@ -6,7 +6,7 @@ Gate Construct is a digital circuit game and simulator with browser, Windows des
 
 ## Android app (APK)
 
-The repository includes the standalone Android app source in `android/`. The latest signed APK is version 1.4. Android assets are regenerated from the current web app with `python prepare_assets.py`. See [Android build instructions](android/README.md).
+The repository includes the standalone Android app source in `android/`. The latest signed APK is version 1.5. Android assets are regenerated from the current web app with `python prepare_assets.py`. See [Android build instructions](android/README.md).
 
 ## Windows desktop app
 
@@ -34,7 +34,7 @@ The game opens in English on first use. Select **Русский** or **English**
 ## What you can build
 
 - **Sandbox** gives you the full palette for wiring gates, clocks, buses, ROM, LEDs, and seven-segment displays.
-- **Keyboard buttons** drive a one-bit signal while a chosen key is held. **Speakers** take a 4-bit volume and 8-bit note code. Volume 0–15 controls linear output level. Note frequency starts at 40 Hz and follows `40 + code × 19,960 / 255`, capped at 15,000 Hz: `10000000` is about 10,059 Hz, and codes `11000000` through `11111111` all output 15,000 Hz.
+- **Keyboard buttons** drive a one-bit signal while a chosen key is held. **Speakers** take a 4-bit volume and 8-bit note code. Volume 0–15 controls linear output level. Note frequency rises linearly from 40 Hz to 15,000 Hz using `40 + code × 14,960 / 255`, so only `11111111` reaches 15,000 Hz.
 - **Levels** take you from basic gates through adders, latches, multiplexers, and comparators. Check your circuit against the level's truth table or input sequence and open a hint when you need one.
 - **Custom chips** turn a selection into a reusable component. Reorder its pins, mount displays on its face, and inspect live signals inside each instance.
 - Open a chip's internal schematic on the full editor canvas, edit it with the regular tools, and save it back with the regular **Save** button.

@@ -20,7 +20,7 @@ $alignedApk = Join-Path $tempRoot 'aligned.apk'
 $classRoot = Join-Path $tempRoot 'classes'
 $dexRoot = Join-Path $tempRoot 'dex'
 $signedApk = Join-Path $outputRoot 'GateConstruct.apk'
-$releaseApk = Join-Path $androidRoot 'downloads\GateConstruct-1.4.apk'
+$releaseApk = Join-Path $androidRoot 'downloads\GateConstruct-1.5.apk'
 
 foreach ($requiredPath in @($KeystorePath, $PasswordFile, $platformJar)) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {

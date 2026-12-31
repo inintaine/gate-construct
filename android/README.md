@@ -2,9 +2,9 @@
 
 **English** · [Русский](README.ru.md) · [Main project](../README.md)
 
-**[Download the signed APK — 1.4](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.4.apk)** · [SHA-256](downloads/SHA256SUMS)
+**[Download the signed APK — 1.5](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.5.apk)** · [SHA-256](downloads/SHA256SUMS)
 
-Android 8.0+ (API 26), version code 5, target API 35. The app runs the game offline in Android System WebView. No Node.js server or internet permission is required. The sandbox, levels, custom chips and editors, logic reference, simulation controls, keyboard button, speaker, and circuit JSON format are included. Circuits and level progress are saved on the device.
+Android 8.0+ (API 26), version code 6, target API 35. The app runs the game offline in Android System WebView. No Node.js server or internet permission is required. The sandbox, levels, custom chips and editors, logic reference, simulation controls, keyboard button, speaker, and circuit JSON format are included. The speaker maps note codes linearly from 40 Hz to 15,000 Hz; only code 255 reaches 15,000 Hz. Circuits and level progress are saved on the device.
 
 ## Touch controls
 

@@ -2,13 +2,14 @@
 
 [English](README.md) · **Русский** · [На главную](../README.ru.md)
 
-**[Скачать подписанный APK 1.4](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.4.apk)** · [SHA-256](downloads/SHA256SUMS).
+**[Скачать подписанный APK 1.5](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.5.apk)** · [SHA-256](downloads/SHA256SUMS).
 
 Автономная версия Gate Construct для Android. Игра работает внутри Android System WebView без локального сервера и доступа к сети.
 
 - Пакет: com.inintaine.gateconstruct
-- Версия 1.4, код версии 5
+- Версия 1.5, код версии 6
 - Включены клавиатурная кнопка, динамик, новые схемы справочника и их интерактивный просмотр.
+- Код ноты 0 соответствует 40 Гц, а 255 — 15 000 Гц; промежуточные значения распределены линейно.
 - Значок приложения выполнен в точном визуальном стиле блока NAND из игры: прямоугольный корпус, квадратные контакты и сетка. Поддерживаются адаптивные формы значков Android.
 - Минимальная версия Android 8.0 (API 26), целевая API 35. Нужен обновлённый Android System WebView.
 - Приложение использует встроенные HTML, CSS и JavaScript и выполняет симуляцию внутри WebView. Сетевая привилегия INTERNET отсутствует. Node.js не нужен.
