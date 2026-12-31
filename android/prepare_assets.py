@@ -10,7 +10,12 @@ def replace_one(a,b):
     text=text.replace(a,b,1)
 replace_one('</head>','<link rel="stylesheet" href="android.css">\n</head>')
 replace_one('<body>','<body class="android-app">')
-replace_one('  <div id="chipEditBar"','  <div id="androidTools" aria-label="Touch controls"></div>\n  <div id="chipEditBar"')
+if text.count('  <div id="chipEditBar"') == 1:
+    replace_one('  <div id="chipEditBar"','  <div id="androidTools" aria-label="Touch controls"></div>\n  <div id="chipEditBar"')
+elif text.count('  <div id="chipViewBar"') == 1:
+    replace_one('  <div id="chipViewBar"','  <div id="androidTools" aria-label="Touch controls"></div>\n  <div id="chipViewBar"')
+else:
+    raise RuntimeError('could not find a chip inspector bar for the Android toolbar')
 replace_one('</body>','<script src="android.js"></script>\n</body>')
 # Explicit mobile selection mode wins over pin, wire and component hit tests.
 # It reuses the board's live marquee, with touch-friendly intersection selection.
@@ -139,6 +144,7 @@ dest.mkdir(parents=True,exist_ok=True)
 (dest/'index.html').write_text(text,encoding='utf-8')
 import shutil
 shutil.copyfile(src/'i18n.js',dest/'i18n.js')
+shutil.copyfile(src/'article-schemes.json',dest/'article-schemes.json')
 
 with (dest/'i18n.js').open('a',encoding='utf-8') as f:
     f.write('\nObject.assign(ENGLISH_UI,{\n' +
@@ -146,3 +152,4 @@ with (dest/'i18n.js').open('a',encoding='utf-8') as f:
             '  "Коснись элемента и нажми «Редактор»": "Tap a component and press Edit",\n' +
             '  "Перемещение одним пальцем · масштаб двумя": "Drag with one finger · pinch to zoom"\n' +
             '});\n')
+

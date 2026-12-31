@@ -1,0 +1,11 @@
+node_modules/
+desktop-dist/
+desktop-dist-portable/
+android/output/
+android/app/build/
+data/custom-chips.json
+data/custom-chips.json.tmp
+
+__pycache__/
+*.py[cod]
+

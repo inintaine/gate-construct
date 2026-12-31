@@ -21,6 +21,7 @@ function inWidthsOf(comp, lib) {
   switch (comp.type) {
     case 'out': return [comp.width || 1];
     case 'not': case 'led': return [1];
+    case 'speaker': return [4, 8];
     case 'and': case 'or': case 'xor': case 'nand': case 'nor': case 'xnor': return [1, 1];
     case '7seg': return [1, 1, 1, 1, 1, 1, 1];
     case 'split': return [splitInWidth(comp)];
@@ -32,7 +33,7 @@ function inWidthsOf(comp, lib) {
 }
 function outWidthsOf(comp, lib) {
   switch (comp.type) {
-    case 'in': return [comp.width || 1];
+    case 'in': case 'button': return [comp.width || 1];
     case 'clock': return [1];
     case 'not': case 'and': case 'or': case 'xor': case 'nand': case 'nor': case 'xnor': return [1];
     case 'split': return (comp.split?.outs || [1, 1]).slice();
@@ -147,10 +148,11 @@ export class TickSimulator {
       for (const source of nextComps) {
         const comp = byId.get(source.id);
         if (!comp) continue;
-        if (source.type === 'in') comp.value = source.value || 0;
+        if (source.type === 'in' || source.type === 'button') comp.value = source.value || 0;
         if (source.type === 'clock') comp.period = source.period || 1;
       }
       this.lib = nextLib;
+      this.syncNestedButtonValues(this.net);
       this.simulateNet(this.net);
     } else {
       const oldNet = this.net;
@@ -172,6 +174,37 @@ export class TickSimulator {
     this.active = !!config.active;
     this.includeNested = !!config.includeNested;
     this.buildSnapshot();
+  }
+
+  syncNestedButtonValues(net) {
+    const visit = (target, definitions, depth = 0) => {
+      if (depth >= 20) return false;
+      let changed = false;
+      const byId = new Map((definitions || []).map(comp => [comp.id, comp]));
+      for (const comp of target?.components || []) {
+        const source = byId.get(comp.id);
+        if (source?.type === 'button' && comp.type === 'button' && comp.value !== (source.value || 0)) {
+          comp.value = source.value || 0;
+          changed = true;
+        }
+        if (comp.type !== 'chip' || !comp._internal) continue;
+        if (visit(comp._internal, this.lib[comp.chipId]?.internal?.components, depth + 1)) {
+          comp._evaluated = false;
+          comp._chipOutputsValid = false;
+          changed = true;
+        }
+      }
+      return changed;
+    };
+    for (const comp of net?.components || []) {
+      if (comp.type === 'chip' && comp._internal) {
+        const def = this.lib[comp.chipId];
+        if (def?.internal && visit(comp._internal, def.internal.components)) {
+          comp._evaluated = false;
+          comp._chipOutputsValid = false;
+        }
+      }
+    }
   }
 
   restoreRuntime(oldNet, nextNet) {
@@ -265,7 +298,7 @@ export class TickSimulator {
     const a = (comp._in[0] || 0) >>> 0;
     const b = (comp._in[1] || 0) >>> 0;
     switch (comp.type) {
-      case 'in': comp._out[0] = norm(comp.value || 0, comp.width || 1); return;
+      case 'in': case 'button': comp._out[0] = norm(comp.value || 0, comp.width || 1); return;
       case 'clock': return;
       case 'and': comp._out[0] = (a & b) & 1; return;
       case 'or': comp._out[0] = (a | b) & 1; return;
@@ -404,16 +437,17 @@ export class TickSimulator {
       const bits = comp._inW.reduce((sum, width) => sum + width, 0);
       if (bits <= 8 && bits > 0) {
         const nodes = [];
-        let size = 0;
+        let size = 0, hasKeyboardSource = false;
         const collect = net => {
           for (const node of net.components) {
             nodes.push(node);
             size += node._in.length + node._out.length;
+            if (node.type === 'button') hasKeyboardSource = true;
             if (node._internal) collect(node._internal);
           }
         };
         collect(comp._internal);
-        if (size >= 24 && size <= 8192) {
+        if (!hasKeyboardSource && size >= 24 && size <= 8192) {
           comp._displayCache = {nodes, size, entries:new Map()};
         }
       }
@@ -495,7 +529,7 @@ export class TickSimulator {
       if (!pure) plan.combinational = false;
       comp._displaySink = !!pure && outgoing[i].length === 0;
     }
-    plan.sources = order.filter(i => comps[i].type === 'in' || comps[i].type === 'clock');
+    plan.sources = order.filter(i => comps[i].type === 'in' || comps[i].type === 'button' || comps[i].type === 'clock');
     if (!plan.order) {
       // Kahn's pass leaves feedback and its downstream dependencies. Peel off
       // the stateless downstream part so it only sees the settled signals.
@@ -531,7 +565,7 @@ export class TickSimulator {
         const members = new Set(group);
         // A settled stateful chip also holds its current outputs when its
         // inputs do not change. Only pure groups can skip oscillation cycles.
-        const canHold = nodes.every(comp => comp.type !== 'clock' && comp.type !== 'in');
+        const canHold = nodes.every(comp => comp.type !== 'clock' && comp.type !== 'in' && comp.type !== 'button');
         const deterministic = canHold && nodes.every(comp =>
           (comp.type !== 'chip' || this.plans.get(comp._internal)?.combinational));
         const external = group.flatMap(i => inputs[i].filter(edge => !members.has(edge.from)));
@@ -592,7 +626,7 @@ export class TickSimulator {
         comp._in[edge.toPin] = value;
         changed = true;
       }
-      if (changed || comp.type === 'in') this.computeInto(comp);
+      if (changed || comp.type === 'in' || comp.type === 'button') this.computeInto(comp);
     }
   }
 
@@ -691,7 +725,7 @@ export class TickSimulator {
       for (let attempt = 0; attempt < 16 && !converged; attempt++) {
         restarts++;
         for (const comp of nodes) {
-          if (comp.type === 'in' || comp.type === 'clock') continue;
+          if (comp.type === 'in' || comp.type === 'button' || comp.type === 'clock') continue;
           if (comp.type === 'chip') comp._chipOutputsValid = false;
           for (let i = 0; i < comp._out.length; i++) comp._out[i] = randomOutWord(comp._outW[i] || 1);
         }
@@ -816,6 +850,14 @@ export class TickSimulator {
         if (comp._internal) appendAll(comp._internal, path);
       }
     };
+    const appendSpeakers = (net, parentPath, depth = 0) => {
+      if (!net || depth > 20) return;
+      for (const comp of net.components) {
+        const path = [...parentPath, comp.id];
+        if (comp.type === 'speaker') addComp(comp, path);
+        if (comp.type === 'chip' && comp._internal) appendSpeakers(comp._internal, path, depth + 1);
+      }
+    };
     const appendPath = (net, path, parentPath) => {
       if (!net || !Array.isArray(path)) return null;
       let current = net, found = null, fullPath = parentPath;
@@ -850,7 +892,10 @@ export class TickSimulator {
       addComp(comp, path);
       if (!comp._internal) continue;
       if (this.includeNested) appendAll(comp._internal, path);
-      else appendFace(comp._internal, this.lib[comp.chipId], path);
+      else {
+        appendFace(comp._internal, this.lib[comp.chipId], path);
+        appendSpeakers(comp._internal, path);
+      }
     }
     this.layout = layout;
     this.visible = components;
@@ -869,3 +914,4 @@ export class TickSimulator {
     return { tick:this.tick, words };
   }
 }
+

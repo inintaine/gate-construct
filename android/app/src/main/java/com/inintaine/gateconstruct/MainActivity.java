@@ -99,13 +99,14 @@ public final class MainActivity extends Activity {
                     if (path.equals("/assets/i18n.js")) { file = "i18n.js"; type = "application/javascript"; }
                     if (path.equals("/assets/android.js")) { file = "android.js"; type = "application/javascript"; }
                     if (path.equals("/assets/android.css")) { file = "android.css"; type = "text/css"; }
+                    if (path.equals("/assets/article-schemes.json")) { file = "article-schemes.json"; type = "application/json"; }
                     if (file != null) {
                         try {
                             InputStream input = getAssets().open(file);
                             Map<String,String> headers = new HashMap<>();
                             headers.put("Cache-Control", "no-store");
                             headers.put("X-Content-Type-Options", "nosniff");
-                            headers.put("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'");
+                            headers.put("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'");
                             return new WebResourceResponse(type, "UTF-8", 200, "OK", headers, input);
                         } catch (Exception ignored) { }
                     }
@@ -296,3 +297,4 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
 }
+

@@ -1,0 +1,58 @@
+{
+  "name": "gate-construct",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "description": "Gate Construct desktop app for Windows",
+  "scripts": {
+    "desktop": "electron desktop/main.mjs",
+    "dist:win": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.gateconstruct.desktop",
+    "productName": "Gate Construct",
+    "directories": {
+      "output": "desktop-dist"
+    },
+    "files": [
+      "index.html",
+      "i18n.js",
+      "article-schemes.json",
+      "server.mjs",
+      "simulation-core.mjs",
+      "simulation-worker.mjs",
+      "desktop/main.mjs",
+      "data/custom-chips.template.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "simulation-core.mjs",
+      "simulation-worker.mjs"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gate Construct"
+    }
+  }
+}
+
