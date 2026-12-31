@@ -6,7 +6,7 @@ Gate Construct is a digital circuit game and simulator with browser, Windows des
 
 ## Android app (APK)
 
-The repository includes the standalone Android app source in `android/`. The currently downloadable signed APK is version 1.3. The Android assets are regenerated from the current web app with `python prepare_assets.py`. Installing a newer APK over 1.3 without removing local data requires the same private signing key. See [Android build instructions](android/README.md).
+The repository includes the standalone Android app source in `android/`. The latest signed APK is version 1.4. Android assets are regenerated from the current web app with `python prepare_assets.py`. See [Android build instructions](android/README.md).
 
 ## Windows desktop app
 

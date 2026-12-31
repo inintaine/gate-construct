@@ -2,12 +2,13 @@
 
 [English](README.md) · **Русский** · [На главную](../README.ru.md)
 
-**[Скачать APK 1.3](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.3.apk)** · [SHA-256](downloads/SHA256SUMS).
+**[Скачать подписанный APK 1.4](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.4.apk)** · [SHA-256](downloads/SHA256SUMS).
 
-Автономная версия игры Gate Construct на Android. В приложение включена веб-игра из коммита `e0ed3830` с адаптированным сенсорным управлением.
+Автономная версия Gate Construct для Android. Игра работает внутри Android System WebView без локального сервера и доступа к сети.
 
 - Пакет: com.inintaine.gateconstruct
-- Версия 1.3, код версии 4
+- Версия 1.4, код версии 5
+- Включены клавиатурная кнопка, динамик, новые схемы справочника и их интерактивный просмотр.
 - Значок приложения выполнен в точном визуальном стиле блока NAND из игры: прямоугольный корпус, квадратные контакты и сетка. Поддерживаются адаптивные формы значков Android.
 - Минимальная версия Android 8.0 (API 26), целевая API 35. Нужен обновлённый Android System WebView.
 - Приложение использует встроенные HTML, CSS и JavaScript и выполняет симуляцию внутри WebView. Сетевая привилегия INTERNET отсутствует. Node.js не нужен.
@@ -20,7 +21,13 @@
 
 В репозитории уже включены адаптированные исходники в `app/src/main/assets`. Для обновления APK после изменения веб-версии выполните `python3 prepare_assets.py` из папки `android` (по умолчанию используются `index.html` и `i18n.js` из корня репозитория). Можно явно передать путь к другой папке с оригинальными файлами.
 
-Требуются Java JDK 17 или 21, Android SDK Platform 35, Android SDK Build Tools 35.0.0, bash и zip. Скрипт build.sh не требует Gradle. Перед сборкой задайте абсолютные переменные окружения.
+В Windows собери APK так:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -KeystorePath C:\path\to\keystore.p12 -PasswordFile C:\path\to\password.txt
+```
+
+В macOS или Linux нужны Java JDK 17 или 21, Android SDK Platform 35, Android SDK Build Tools 35.0.0, bash и zip. Скрипт build.sh не требует Gradle. Перед сборкой задай абсолютные переменные окружения:
 
 ```bash
 export ANDROID_PLATFORM_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
@@ -50,3 +57,4 @@ python3 test_mobile.py
 APK проверяется aapt2, apksigner и zipalign. В тесте test_mobile.py использовался Chromium в мобильном режиме с сенсорными событиями: меню, песочница, симуляция, добавление и отмена элемента, импорт/экспорт формата JSON, соединение трёх проводов касаниями, прохождение первого уровня, сохранение прогресса и переключение языка. Проверены верхние панели и выпадающие меню на пяти ширинах экрана (420–873 CSS-пикселей), перетаскивание и масштабирование схем в статьях, сброс вида и переключение входов без ложных срабатываний при перетаскивании. Также проверены выделение рамкой в обоих направлениях, начало жеста на компоненте, контакте или проводе, отмена жеста и переход к масштабированию, копирование и перемещение выделенной группы и отмена перемещения.
 
 Нативные системные диалоги и запуск APK на устройстве или Android-эмуляторе отдельно не проверялись.
+

@@ -2,9 +2,9 @@
 
 **English** · [Русский](README.ru.md) · [Main project](../README.md)
 
-**[Download the signed APK — 1.3](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.3.apk)** · [SHA-256](downloads/SHA256SUMS)
+**[Download the signed APK — 1.4](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.4.apk)** · [SHA-256](downloads/SHA256SUMS)
 
-Android 8.0+ (API 26), version code 4, target API 35. The app includes the browser game from commit `e0ed3830` and runs it offline in Android System WebView. No Node.js server or internet permission is required. The sandbox, 17 levels, custom chips and editors, logic reference, simulation controls, and circuit JSON format are included. Circuits and level progress are saved on the device.
+Android 8.0+ (API 26), version code 5, target API 35. The app runs the game offline in Android System WebView. No Node.js server or internet permission is required. The sandbox, levels, custom chips and editors, logic reference, simulation controls, keyboard button, speaker, and circuit JSON format are included. Circuits and level progress are saved on the device.
 
 ## Touch controls
 
@@ -24,7 +24,9 @@ Download the APK, open it on Android, and allow installation from the downloadin
 
 The generated assets in `app/src/main/assets/` are included, so the app can be built directly. To regenerate them from the web game's HTML and translations, run `python3 prepare_assets.py` in this directory.
 
-Requirements: JDK 17 or 21, Android SDK Platform 35, Android SDK Build Tools 35.0.0, Bash and zip. The build script does not use Gradle. Set absolute paths for the SDK and your own local signing key and password file:
+On Windows, run `powershell -ExecutionPolicy Bypass -File .\build.ps1 -KeystorePath C:\path\to\keystore.p12 -PasswordFile C:\path\to\password.txt`. On macOS or Linux, use the Bash build below. Both build methods need JDK 17 or 21, Android SDK Platform 35, and Android SDK Build Tools 35.0.0; the scripts do not use Gradle.
+
+For macOS or Linux, set absolute paths for the SDK and your local signing key and password file:
 
 ```bash
 export ANDROID_PLATFORM_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
@@ -46,3 +48,4 @@ python3 test_mobile.py
 ```
 
 Set `GATE_CHROMIUM_EXECUTABLE` to use a specific installed Chromium. The mobile browser tests cover responsive menus, offline simulation, wire routing, the first level, persistence, language switching, touch gestures in guide circuits, rectangular group selection, copying, moving, undo and cancellation. The signed APK has also been checked using SDK tools. Native dialogs and installation were not independently tested on a physical Android device.
+
