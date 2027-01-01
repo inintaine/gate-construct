@@ -1726,7 +1726,7 @@ function wireDisplayPath(wire, pts, byId, wireMap) {
 
 function drawCable(pts, width, val, T, selected, laneSign = 1) {
   ctx.save();
-  ctx.lineJoin = 'miter';
+  ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
 
   if (selected) {
@@ -2830,24 +2830,27 @@ function drawRoutingPreview() {
 
   const w = pinWidth(r.from);
   const T = wireThickness(w);
+  const byId = new Map(S.comps.map(comp => [comp.id, comp]));
+  const wireMap = new Map(S.wires.map(wire => [wire.id, wire]));
+  const previewWire = {
+    id:'__routing-preview__',
+    from:{ comp:r.from.comp.id, pin:r.from.pin },
+    branch:r.branch || undefined,
+  };
+  const displayPts = r.branch ? wireDisplayPath(previewWire, pts, byId, wireMap) : pts;
+  const laneSign = r.branch ? wireLaneSign(previewWire, displayPts, byId, wireMap) : 1;
+  const signalSource = r.from.isOut ? r.from.comp : (hp && hp.isOut ? hp.comp : null);
+  const signalPin = r.from.isOut ? r.from.pin : (hp && hp.isOut ? hp.pin : 0);
+  const sourceValue = (signalSource?._out?.[signalPin] || 0) >>> 0;
 
   ctx.save();
-  ctx.lineJoin = 'miter';
+  ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
+  drawCable(displayPts, w, sourceValue, T, false, laneSign);
 
-  strokePolyline(pts);
-  ctx.strokeStyle = 'rgba(255,200,87,0.25)';
-  ctx.lineWidth = T + 5;
-  ctx.stroke();
-
-  strokePolyline(pts);
-  ctx.strokeStyle = '#18222e';
-  ctx.lineWidth = T + 2;
-  ctx.stroke();
-
-  strokePolyline(pts);
+  strokePolyline(displayPts);
   ctx.strokeStyle = C.accent;
-  ctx.lineWidth = Math.max(2, Math.min(T, 5));
+  ctx.lineWidth = Math.max(1, Math.min(1.6, T * 0.14));
   ctx.setLineDash([6, 4]);
   ctx.stroke();
   ctx.setLineDash([]);

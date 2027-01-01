@@ -1,6 +1,6 @@
 {
   "name": "gate-construct",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "private": true,
   "type": "module",
   "main": "desktop/main.mjs",
