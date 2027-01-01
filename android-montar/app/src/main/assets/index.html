@@ -180,6 +180,7 @@ html,body{background:#21172d;color:#d5dfe8;font-family:Inter,Segoe UI,Arial,sans
 button{border-radius:8px;background:#202d39;border-color:#3a4b5c;transition:background .16s,border-color .16s,transform .12s,box-shadow .16s}
 button:hover{background:#293a48;border-color:#7890a3;box-shadow:0 3px 12px #0003}
 button:active{transform:translateY(1px)}
+.mode-indicator{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid #8fc9bd;border-radius:8px;background:#243a45;color:#bce6d8;font:inherit;white-space:nowrap}
 button.primary{background:#243a45;border-color:#8fc9bd;color:#bce6d8}
 button.danger{border-color:#b96f76;color:#efb8b8}
 #toolbar{background:#18232d;border-bottom-color:#2b3a47;padding:8px 12px;gap:7px}
@@ -306,7 +307,7 @@ body.props-collapsed #propsPanel .props-panel-head span,body.props-collapsed #pr
 <div id="app">
   <div id="toolbar">
     <h1>Gate Construct</h1>
-    <button id="btnMode" class="primary">Режим: Песочница</button>
+    <span id="btnMode" class="mode-indicator" role="status">Режим: Песочница</span>
     <button id="btnBackChip" style="display:none">← К внешней схеме</button>
     <button id="btnCheckLevel" class="primary" style="display:none">Проверить схему</button>
     <button id="btnHome">Главное меню</button>
@@ -4220,11 +4221,12 @@ function resetLevelBoard() {
   cancelRouting();
   save(); renderPalette(); updateProps(); updateStatus();
 }
-function switchMode() {
+function setMode(mode) {
   if (articleDemoBackup) { toast(tr("Сначала вернитесь к статье")); return; }
   if (S.editingChip || S.viewingChip) { toast(tr("Сначала выйдите из редактора элемента")); return; }
+  if (mode === S.mode) return;
   save();
-  S.mode = S.mode === 'sandbox' ? 'levels' : 'sandbox';
+  S.mode = mode;
   if (!load()) {
     S.comps = []; S.wires = []; S.lib = {}; S.base = {};
     S.sel.clear(); S.selWires.clear(); S.nextId = 1;
@@ -4253,11 +4255,11 @@ function showHome() {
 }
 function openAppMode(mode) {
   if(mode==='levels'){
-    if(S.mode!=='levels')switchMode();
-    showLevelSelect();
+    if(S.mode!=='levels') setMode('levels');
+    else showLevelSelect();
     return;
   }
-  if (S.mode !== mode) switchMode();
+  if (S.mode !== mode) setMode(mode);
   S.inHome = false;
   serverControl();
   document.getElementById('guideScreen').classList.remove('show');
@@ -7325,7 +7327,7 @@ function setInternalEditUI(on) {
     backButton.disabled = false;
     if (on) backButton.textContent = S.editingChip?.parent ? tr('← К родительской схеме') : tr('← К внешней схеме');
   }
-  for (const id of ['btnMode', 'btnReturnArticle', 'btnCheckLevel', 'btnChip', 'btnLoad', 'btnExport', 'btnCopyJSON', 'btnImport', 'btnClear']) {
+  for (const id of ['btnReturnArticle', 'btnCheckLevel', 'btnChip', 'btnLoad', 'btnExport', 'btnCopyJSON', 'btnImport', 'btnClear']) {
     const b = document.getElementById(id);
     if (b) b.disabled = !!on;
   }
@@ -7341,7 +7343,7 @@ function setInternalEditUI(on) {
 function setViewModeUI(on) {
   const bar = document.getElementById('chipViewBar');
   if (bar) bar.style.display = on ? 'flex' : 'none';
-  for (const id of ['btnMode', 'btnBackChip', 'btnChip', 'btnSave', 'btnLoad', 'btnExport', 'btnCopyJSON', 'btnImport', 'btnClear']) {
+  for (const id of ['btnBackChip', 'btnChip', 'btnSave', 'btnLoad', 'btnExport', 'btnCopyJSON', 'btnImport', 'btnClear']) {
     const b = document.getElementById(id);
     if (b) b.disabled = !!on;
   }
@@ -8235,7 +8237,6 @@ function bindToolbar() {
     const card = e.target.closest('[data-topic]');
     if (card) openArticle(card.dataset.topic);
   });
-  document.getElementById('btnMode').addEventListener('click', switchMode);
   document.getElementById('btnCheckLevel').addEventListener('click', checkCurrentLevel);
   document.getElementById('btnResetLevel').addEventListener('click', resetLevelBoard);
   document.getElementById('btnLevelHint').addEventListener('click', toggleLevelHint);

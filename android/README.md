@@ -4,7 +4,9 @@
 
 **[Download the signed APK — 1.5](https://raw.githubusercontent.com/inintaine/gate-construct/main/android/downloads/GateConstruct-1.5.apk)** · [SHA-256](downloads/SHA256SUMS)
 
-Android 8.0+ (API 26), version code 6, target API 35. The app runs the game offline in Android System WebView. No Node.js server or internet permission is required. The sandbox, levels, custom chips and editors, logic reference, simulation controls, keyboard button, speaker, and circuit JSON format are included. The speaker maps note codes linearly from 40 Hz to 15,000 Hz; only code 255 reaches 15,000 Hz. Circuits and level progress are saved on the device.
+Android 8.0+ (API 26), version code 6, target API 35. The app runs offline in Android System WebView. No Node.js server or internet permission is required. It includes the sandbox, 17 levels, custom chips and editors, the logic reference, simulation controls, keyboard buttons, speakers, and circuit JSON import/export. Circuit boards, level progress, and interface preferences are saved in the app's local storage.
+
+Each speaker has a 4-bit volume input and an 8-bit unsigned note-code input. The code maps linearly to a sine-wave frequency: `40 + code × (15,000 − 40) / 255` Hz. One code step is about 58.67 Hz; code `0` is 40 Hz and code `255` (`11111111`) is 15,000 Hz. The conversion uses the numeric code, not the number of set bits.
 
 ## Touch controls
 
