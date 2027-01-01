@@ -4102,7 +4102,7 @@ function selectLevel(index){
   selectedLevelIndex=index;
   try{localStorage.setItem(LEVEL_SELECTION_KEY,String(index));}catch(_){}
   if(!load()){
-    S.comps=[];S.wires=[];S.lib={};S.base={};S.sel.clear();S.selWires.clear();S.nextId=1;
+    S.comps=[];S.wires=[];S.sel.clear();S.selWires.clear();S.nextId=1;
     save();
   }
   document.getElementById('levelSelectScreen').classList.remove('show');
@@ -4121,7 +4121,7 @@ function switchMode() {
   save();
   S.mode = S.mode === 'sandbox' ? 'levels' : 'sandbox';
   if (!load()) {
-    S.comps = []; S.wires = []; S.lib = {}; S.base = {};
+    S.comps = []; S.wires = [];
     S.sel.clear(); S.selWires.clear(); S.nextId = 1;
   }
   document.getElementById('btnMode').textContent = S.mode === 'levels' ? tr("Режим: Уровни") : tr("Режим: Песочница");
@@ -7637,7 +7637,7 @@ function save() {
   if (S.editingChip || S.viewingChip || articleDemoBackup) return;
   try { localStorage.setItem(S.mode === 'levels' ? levelBoardStorageKey(selectedLevelIndex) : STORAGE_KEY, JSON.stringify(serialize(!chipLibraryServerReady))); }
   catch (e) { /* ignore */ }
-  if (chipLibraryServerReady) queueChipLibrarySave();
+  if (chipLibraryServerReady && S.mode === 'sandbox') queueChipLibrarySave();
 }
 
 function migrateLegacyChipLibraryToFile(){
