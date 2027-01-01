@@ -1,0 +1,51 @@
+(() => {
+  if (typeof C !== 'undefined') Object.assign(C, {
+    bg:'#100b17', grid:'#39254a',
+    body:'#21172d', border:'#74558b', borderSel:'#f0c4ff',
+    text:'#eadcf3', textDim:'#b49ac7',
+    wire0:'#503b64', wire1:'#cd83ff', wireSel:'#ffe0a3',
+    on:'#d88aff', onGlow:'rgba(205,131,255,0.2)',
+    pin0:'#674d7c', pin1:'#d88aff',
+    cellOff:'#2c2035', cellOn:'#d88aff', accent:'#d7a8ff'
+  });
+  const gridImage = new Image();
+  gridImage.onload = () => { if (typeof render === 'function') render(); };
+  gridImage.src = '__MONTAR_GRID_WEBP__';
+  window.MONTAR_GRID_IMAGE = gridImage;
+  const watermarkImages = [
+    '__MONTAR_WATERMARK_WEBP__',
+    '__MONTAR_WATERMARK_WINGS_WEBP__',
+    '__MONTAR_SEATED_WEBP__',
+    '__MONTAR_PORTRAIT_WEBP__'
+  ].map(source => {
+    const image = new Image();
+    image.onload = () => { if (typeof render === 'function') render(); };
+    image.src = source;
+    return image;
+  });
+  window.MONTAR_WATERMARK_IMAGES = watermarkImages;
+  document.title = 'Gate Construct: MonTar Edition';
+  const editorTitle = document.querySelector('#toolbar h1');
+  if (editorTitle) editorTitle.textContent = 'MonTar Construct';
+  const card = document.querySelector('#homeScreen .screen-card');
+  if (!card) return;
+  const title = card.querySelector('h1');
+  if (title) title.textContent = 'Gate Construct · MonTar Edition';
+  const intro = card.querySelector('.intro');
+  if (intro) intro.textContent = 'Логический конструктор под присмотром МонТар. Собирай схемы, пока она наблюдает.';
+  const note = card.querySelector(':scope > p:last-child');
+  if (note) {
+    note.classList.add('home-footnote');
+    note.textContent = 'МонТар следит за сигналами. Если схема заработала — это ты. Если нет — тоже ты.';
+  }
+  if (card) card.classList.add('montar-home-ready');
+  const homePoses = ['montar-no-wings','montar-seated','montar-portrait'];
+  let homePose = 0;
+  if (card) card.classList.add(homePoses[homePose]);
+  window.setInterval(() => {
+    if (!card) return;
+    card.classList.remove('montar-no-wings','montar-seated','montar-portrait');
+    homePose = (homePose + 1) % homePoses.length;
+    card.classList.add(homePoses[homePose]);
+  }, 6500);
+})();

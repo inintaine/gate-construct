@@ -4137,6 +4137,7 @@ function showHome() {
   if (S.viewingChip) exitChipView();
   if (S.editingChip) { returnFromChipEdit(() => showHome()); return; }
   if (articleDemoBackup) returnToArticle();
+  save();
   S.inHome = true;
   serverControl();
   if (S._tickTimer) clearTimeout(S._tickTimer);
@@ -4153,6 +4154,7 @@ function openAppMode(mode) {
     return;
   }
   if (S.mode !== mode) switchMode();
+  else load();
   S.inHome = false;
   serverControl();
   document.getElementById('guideScreen').classList.remove('show');
@@ -4763,6 +4765,7 @@ function demoFullAdder(a,aPin,b,bPin,cin,cinPin,x,y) {
 }
 function buildArticleDemoInGame(topic) {
   if (articleDemoBackup) return;
+  save();
   articleDemoBackup={mode:S.mode,data:JSON.stringify(serialize()),paused:S.paused};
   if(S._tickTimer)clearTimeout(S._tickTimer);S._tickTimer=null;
   S.mode='sandbox';S.inHome=false;S.paused=false;S.comps=[];S.wires=[];S.lib={};S.base={};S.sel.clear();S.selWires.clear();S.nextId=1;S.cam={x:0,y:0,zoom:1};
@@ -4807,7 +4810,7 @@ function buildDLatchDemo(){
   const d=demoInput('D',1,8,20),en=demoInput('EN',1,8,62),nd=addComp('not',42,43),sn=addComp('nand',78,18),rn=addComp('nand',78,62),qg=addComp('nand',120,18),qbg=addComp('nand',120,62),q=demoOutput('Q',1,172,18);demoWire(d,0,nd,0);demoWire(d,0,sn,0);demoWire(en,0,sn,1);demoWire(nd,0,rn,0);demoWire(en,0,rn,1);demoWire(sn,0,qg,0);demoWire(qbg,0,qg,1);demoWire(rn,0,qbg,0);demoWire(qg,0,qbg,1);demoWire(qg,0,q,0);
 }
 function returnToArticle(){
-  if(!articleDemoBackup)return;if(S._tickTimer)clearTimeout(S._tickTimer);S._tickTimer=null;const b=articleDemoBackup;articleDemoBackup=null;S.mode=b.mode;S.paused=b.paused;restore(JSON.parse(b.data));S.inHome=false;
+  if(!articleDemoBackup)return;if(S._tickTimer)clearTimeout(S._tickTimer);S._tickTimer=null;const b=articleDemoBackup;articleDemoBackup=null;S.mode=b.mode;S.paused=b.paused;restore(JSON.parse(b.data));save();S.inHome=false;
   document.getElementById('btnMode').textContent=S.mode==='levels'?tr("Режим: Уровни"):tr("Режим: Песочница");document.getElementById('levelBar').style.display=S.mode==='levels'?'flex':'none';document.getElementById('levelHintSidebar').style.display=S.mode==='levels'?'flex':'none';document.getElementById('levelTaskSidebar').style.display=S.mode==='levels'?'block':'none';document.getElementById('btnCheckLevel').style.display=S.mode==='levels'?'inline-flex':'none';document.getElementById('btnReturnArticle').style.display='none';document.getElementById('guideScreen').classList.add('show');document.getElementById('guideContent').style.display='none';document.getElementById('articleDetail').style.display='block';renderPalette();updateLevelBar();updateProps();updateStatus();queueServerCircuitSync();if(!S.paused)scheduleSimulationTick();
 }
 function checkCurrentLevel() {

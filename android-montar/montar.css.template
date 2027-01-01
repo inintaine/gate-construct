@@ -1,0 +1,167 @@
+/* MonTar joke edition. Keep the circuit board itself unchanged for legibility. */
+body.montar-edition {
+  --accent: #d7a8ff;
+  --mint: #e3c2ff;
+  background-color: #100d18;
+  background-image: linear-gradient(145deg,rgba(13,10,20,.88),rgba(22,14,34,.88)),url("images/montar-circuit-texture.png");
+  background-size: cover, 430px 430px;
+}
+/* Make the edition unmistakable throughout the Android shell, not just at home. */
+body.montar-edition #toolbar {
+  background-color: #21132d;
+  background-image: linear-gradient(90deg,rgba(24,14,34,.9),rgba(33,19,45,.8)),url("images/montar-circuit-texture.png");
+  background-size: cover, 260px 260px;
+  border-bottom: 2px solid #9b70cd;
+}
+body.montar-edition #toolbar::before {
+  content: "";
+  display: block;
+  flex: 0 0 34px;
+  height: 38px;
+  background: url("images/montar-no-wings.png") center 24% / auto 70px no-repeat;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #9b70cd;
+}
+body.montar-edition button,
+body.montar-edition .home-option {
+  border-color: #674a82;
+}
+body.montar-edition button {
+  background-color: #352344;
+  background-image: linear-gradient(rgba(38,25,52,.78),rgba(38,25,52,.78)),url("images/montar-circuit-texture.png");
+  background-size: cover, 160px 160px;
+  color: #f0d7ff;
+  box-shadow: inset 0 0 0 1px rgba(215,168,255,.08),0 2px 8px #0005;
+}
+body.montar-edition button.primary,
+body.montar-edition .home-option {
+  background-color: #241a32;
+}
+body.montar-edition button.primary { color: #f0d7ff; }
+body.montar-edition button:hover,
+body.montar-edition .home-option:hover {
+  border-color: #d7a8ff;
+  background-color: #332244;
+}
+body.montar-edition .home-option strong,
+body.montar-edition #homeScreen h1 { color: #e3c2ff; }
+body.montar-edition .screen-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #674a82;
+  background-color: #191422;
+  background-image: linear-gradient(120deg,rgba(25,20,34,.92) 0%,rgba(25,20,34,.84) 64%,rgba(25,20,34,.48) 100%),url("images/montar-circuit-texture.png");
+  background-size: cover, 420px 420px;
+}
+body.montar-edition #homeScreen .screen-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  right: 1%;
+  bottom: 1%;
+  width: min(30%, 310px);
+  height: 98%;
+  background: url("images/montar-wings.png") center bottom / contain no-repeat;
+  opacity: .92;
+  filter: drop-shadow(0 0 24px rgba(183,125,255,.28));
+  transition: opacity .35s ease, transform .35s ease;
+}
+body.montar-edition #homeScreen .screen-card.montar-no-wings::after {
+  background-image: url("images/montar-no-wings.png");
+  opacity: .5;
+}
+body.montar-edition #homeScreen .screen-card.montar-seated::after {
+  background-image: url("images/montar-seated.png");
+  opacity: .9;
+}
+body.montar-edition #homeScreen .screen-card.montar-portrait::after {
+  background-image: url("images/montar-portrait.png");
+  opacity: .92;
+}
+body.montar-edition #homeScreen .screen-card > * {
+  position: relative;
+  z-index: 2;
+}
+body.montar-edition #homeScreen .screen-card > h1,
+body.montar-edition #homeScreen .screen-card > .intro { max-width: 67%; }
+body.montar-edition #homeScreen .home-options,
+body.montar-edition #homeScreen .home-footnote { width: 68%; max-width: 68%; }
+body.montar-edition #homeScreen .home-option {
+  backdrop-filter: blur(4px);
+  background-image: linear-gradient(rgba(39,26,54,.78),rgba(39,26,54,.78)),url("images/montar-circuit-texture.png");
+  background-size: cover, 220px 220px;
+  box-shadow: 0 5px 16px rgba(0,0,0,.2);
+}
+body.montar-edition #palette,
+body.montar-edition #propsPanel,
+body.montar-edition #levelBar,
+body.montar-edition .android-menu-panel,
+body.montar-edition .modal {
+  background-color: #17111f;
+  background-image: linear-gradient(rgba(23,17,31,.91),rgba(23,17,31,.91)),url("images/montar-circuit-texture.png");
+  background-size: cover, 300px 300px;
+  border-color: #674a82;
+}
+body.montar-edition .item,
+body.montar-edition .level-card,
+body.montar-edition .android-menu-items > button {
+  background-color: #251a32;
+  background-image: linear-gradient(rgba(37,26,50,.78),rgba(37,26,50,.78)),url("images/montar-circuit-texture.png");
+  background-size: cover, 180px 180px;
+  border-color: #674a82;
+}
+body.montar-edition .home-option span { color: #d4c6df; }
+body.montar-edition .home-footnote { color: #dfc3f6; font-style: italic; }
+body.montar-edition .modal,
+body.montar-edition .dialog { border-color: #674a82; }
+body.montar-edition #guideScreen .screen-card,
+body.montar-edition #basicsScreen .screen-card,
+body.montar-edition #articleDetail,
+body.montar-edition .guide-content {
+  color: #eee3f7;
+}
+body.montar-edition .guide-section { border-color: #674a82; }
+body.montar-edition .guide-section h2,
+body.montar-edition .guide-grid article h3,
+body.montar-edition #articleTitle,
+body.montar-edition .article-description h3 { color: #e3c2ff; }
+body.montar-edition .guide-grid article,
+body.montar-edition .article-example,
+body.montar-edition .article-diagram,
+body.montar-edition .truth-table th,
+body.montar-edition .truth-table td {
+  background-color: #22182e;
+  background-image: linear-gradient(rgba(34,24,46,.78),rgba(34,24,46,.78)),url("images/montar-circuit-texture.png");
+  background-size: cover, 220px 220px;
+  border-color: #674a82;
+}
+body.montar-edition .guide-grid article:hover { background-color: #38244b; border-color: #d7a8ff; }
+body.montar-edition .truth-table th { color: #f0d7ff; }
+body.montar-edition .truth-table td:last-child,
+body.montar-edition .article-example .example-value { color: #d7a8ff; }
+body.montar-edition #articleCanvas { border-color: #674a82; }
+body.montar-edition #guideScreen .guide-content,
+body.montar-edition #guideScreen #articleDetail,
+body.montar-edition #basicsScreen .screen-card > *:not(button) { max-width: 74%; }
+body.montar-edition #guideScreen .screen-card::after,
+body.montar-edition #basicsScreen .screen-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  right: -2%;
+  bottom: -5%;
+  width: min(25%, 260px);
+  height: 72%;
+  background: url("images/montar-no-wings.png") center bottom / contain no-repeat;
+  opacity: .48;
+}
+body.montar-edition #guideScreen .screen-card > *,
+body.montar-edition #basicsScreen .screen-card > * { position: relative; z-index: 1; }
+@media (max-width: 700px) {
+  body.montar-edition #homeScreen .screen-card::after { width: 36%; opacity: .86; right: 0; }
+  body.montar-edition #homeScreen .home-option { max-width: none; }
+  body.montar-edition #homeScreen .home-options,
+  body.montar-edition #homeScreen .home-footnote { width: 64%; max-width: 64%; }
+}

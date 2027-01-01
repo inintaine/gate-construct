@@ -8,7 +8,9 @@ let shutdownStarted = false;
 async function openGameWindow() {
   server = await startServer({
     host: '127.0.0.1',
-    port: 0,
+    // Keep the origin stable so Chromium localStorage survives app restarts.
+    // The .bat launcher uses 4177, so the desktop build has its own port.
+    port: 4178,
     dataDirectory: path.join(app.getPath('userData'), 'data'),
   });
 
