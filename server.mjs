@@ -75,6 +75,17 @@ const server = http.createServer(async (req, res) => {
       const library = await readJson(req);
       if (!library.lib || typeof library.lib !== 'object' || Array.isArray(library.lib)) throw new Error('Invalid chip library');
       await fs.promises.mkdir(path.dirname(chipLibraryPath), {recursive:true});
+      try {
+        const previous = JSON.parse(await fs.promises.readFile(chipLibraryPath, 'utf8'));
+        if (previous.lib && typeof previous.lib === 'object' && !Array.isArray(previous.lib) && Object.keys(previous.lib).length) {
+          const backupPath = chipLibraryPath + '.bak';
+          const backupTempPath = backupPath + '.tmp';
+          await fs.promises.writeFile(backupTempPath, JSON.stringify({v:1, lib:previous.lib}, null, 2), 'utf8');
+          await fs.promises.rename(backupTempPath, backupPath);
+        }
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+      }
       const temporaryPath = chipLibraryPath + '.tmp';
       await fs.promises.writeFile(temporaryPath, JSON.stringify({v:1, lib:library.lib}, null, 2), 'utf8');
       await fs.promises.rename(temporaryPath, chipLibraryPath);

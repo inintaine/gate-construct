@@ -680,7 +680,7 @@ async function loadChipLibraryFromServer(){
   } catch(error) { console.warn('Could not load the chip library file:',error); return false; }
 }
 function queueChipLibrarySave(){
-  if(!chipLibraryServerReady)return;
+  if(!chipLibraryServerReady||S.mode!=='sandbox')return;
   clearTimeout(chipLibrarySaveTimer);
   chipLibrarySaveTimer=setTimeout(()=>{
     const body=JSON.stringify({v:1,lib:S.lib||{}});
